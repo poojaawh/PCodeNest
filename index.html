@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluebook Practice Portal</title>
+  <style>
+    :root {
+      --navy-dark: #0f172a;
+      --navy-mid: #1e293b;
+      --blue-primary: #1d4ed8;
+      --blue-hover: #1e40af;
+      --bg-page: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .topbar {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--blue-primary);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-icon {
+      background: var(--blue-primary);
+      color: white;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .student-pill {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--navy-mid);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid #334155;
+    }
+
+    .logout-link {
+      color: #93c5fd;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .access-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .access-info h1 { margin: 0 0 6px 0; font-size: 22px; font-weight: 700; }
+    .access-info p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+    .access-form { display: flex; gap: 10px; align-items: center; }
+
+    .code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      padding: 11px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      width: 220px;
+      text-transform: uppercase;
+    }
+
+    .code-input:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .btn-unlock {
+      background-color: var(--blue-primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-unlock:hover { background-color: var(--blue-hover); }
+
+    .status-banner {
+      width: 100%;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .tabs-wrapper {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .ws-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ws-card.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .ws-card.locked { background: #f8fafc; opacity: 0.72; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lang-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .tag-java { background: #ffedd5; color: #9a3412; }
+    .tag-python { background: #e0f2fe; color: #075985; }
+    .tag-c { background: #e0e7ff; color: #3730a3; }
+
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-open { background: var(--green-bg); color: var(--green-text); }
+    .badge-lock { background: #e2e8f0; color: #475569; }
+
+    .ws-title { font-size: 16.5px; font-weight: 700; margin: 0 0 8px 0; }
+    .ws-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin: 0 0 16px 0; }
+    .ws-meta { font-size: 12px; color: #64748b; margin-bottom: 16px; display: flex; gap: 12px; }
+
+    .btn-launch {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-launch.open { background: var(--blue-primary); color: white; }
+    .btn-launch.open:hover { background: var(--blue-hover); }
+    .btn-launch.closed { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <span>Bluebook Practice Portal</span>
+    </div>
+    <div class="student-pill" id="studentPill">
+      <span id="studentDisplay">Student</span>
+      <button class="logout-link" onclick="clearSession()">Lock Portal</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="access-card">
+      <div class="access-info">
+        <h1>Enter Your Access Code</h1>
+        <p>Unlock your assigned Java, Python, or C Bluebook practice sets.</p>
+      </div>
+      <div class="access-form">
+        <input
+          type="text"
+          id="accessCode"
+          class="code-input"
+          placeholder="e.g. JAVA-101"
+          onkeypress="if(event.key === 'Enter') checkAccess()"
+        />
+        <button class="btn-unlock" onclick="checkAccess()">Unlock</button>
+      </div>
+      <div id="statusBanner" class="status-banner"></div>
+    </section>
+
+    <div class="tabs-wrapper" id="tabBar"></div>
+    <div class="grid" id="cardsGrid"></div>
+  </main>
+
+  <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    const CATEGORIES = [
+      { id: "java", label: "Java Practice", tagClass: "tag-java", tagText: "Java" },
+      { id: "python", label: "Python Practice", tagClass: "tag-python", tagText: "Python" },
+      { id: "c", label: "C Practice", tagClass: "tag-c", tagText: "C" }
+    ];
+
+    const WORKSHEETS = [
+      { category: "java", title: "Unit 3 Class Design", file: "java-unit3.js", questions: "2 Problems", desc: "Writing classes, constructors, encapsulation, and instance methods." },
+      { category: "java", title: "While Loops FRQ", file: "java-while-loops.js", questions: "4 Problems", desc: "Loop tracing, digit extraction, and algorithm implementation." },
+      { category: "python", title: "Python Lists & Loops", file: "python-lists-loops.js", questions: "4 Problems", desc: "List slicing, iteration drills, and accumulator patterns." },
+      { category: "c", title: "C Syntax & Basics", file: "c-syntax-basics.js", questions: "2 Problems", desc: "Escape sequences, format specifiers, and core program structure." }
+    ];
+
+    let activeTab = "java";
+    let currentAccess = {};
+
+    function setStatus(message, isError = false) {
+      const banner = document.getElementById("statusBanner");
+      banner.style.display = "block";
+      banner.style.color = isError ? "#dc2626" : "#15803d";
+      banner.innerText = message;
+    }
+
+    function renderTabs() {
+      const tabBar = document.getElementById("tabBar");
+      tabBar.innerHTML = "";
+
+      CATEGORIES.forEach(cat => {
+        const items = WORKSHEETS.filter(w => w.category === cat.id);
+        const unlocked = items.filter(w => currentAccess[w.title] === true).length;
+
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${activeTab === cat.id ? "active" : ""}`;
+        btn.onclick = () => { activeTab = cat.id; renderAll(); };
+        btn.innerHTML = `<span>${cat.label}</span> <span class="tab-count">${unlocked}/${items.length}</span>`;
+        tabBar.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+
+      const catMeta = CATEGORIES.find(c => c.id === activeTab);
+      const items = WORKSHEETS.filter(w => w.category === activeTab);
+
+      items.forEach(ws => {
+        const isUnlocked = currentAccess[ws.title] === true;
+        const card = document.createElement("div");
+        card.className = `ws-card ${isUnlocked ? "unlocked" : "locked"}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="lang-tag ${catMeta.tagClass}">${catMeta.tagText}</span>
+              <span class="status-badge ${isUnlocked ? "badge-open" : "badge-lock"}">
+                ${isUnlocked ? "Unlocked" : "Locked"}
+              </span>
+            </div>
+            <h3 class="ws-title">${ws.title}</h3>
+            <p class="ws-desc">${ws.desc}</p>
+          </div>
+          <div>
+            <div class="ws-meta">
+              <span>${ws.questions}</span>
+              <span>Bluebook Mode</span>
+            </div>
+            ${isUnlocked
+              ? `<button class="btn-launch open" onclick="launchPractice('${ws.file}', '${ws.title}')">Start Practice &rarr;</button>`
+              : `<button class="btn-launch closed" disabled>Access Restricted</button>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderGrid();
+    }
+
+    async function checkAccess(savedCode = null) {
+      const input = document.getElementById("accessCode");
+      const code = (savedCode || input.value).trim();
+      if (!code) return;
+
+      setStatus("Verifying access code...", false);
+      document.getElementById("statusBanner").style.color = "#475569";
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=verify&code=${encodeURIComponent(code)}`);
+        const data = await res.json();
+
+        if (data.valid) {
+          currentAccess = data.access;
+          sessionStorage.setItem("studentCode", code);
+          sessionStorage.setItem("studentName", data.student);
+          sessionStorage.setItem("scriptUrl", SCRIPT_URL);
+
+          document.getElementById("studentDisplay").innerText = data.student;
+          document.getElementById("studentPill").style.display = "flex";
+          setStatus(`Access granted for ${data.student}. Select any unlocked worksheet below.`, false);
+
+          const firstUnlocked = WORKSHEETS.find(w => currentAccess[w.title] === true);
+          if (firstUnlocked && !savedCode) {
+            activeTab = firstUnlocked.category;
+          }
+          renderAll();
+        } else {
+          clearSession(false);
+          setStatus("Invalid access code. Please double-check with your instructor.", true);
+        }
+      } catch (err) {
+        setStatus("Unable to connect to verification server. Check your SCRIPT_URL.", true);
+      }
+    }
+
+    function clearSession(resetBanner = true) {
+      currentAccess = {};
+      sessionStorage.removeItem("studentCode");
+      sessionStorage.removeItem("studentName");
+      sessionStorage.removeItem("scriptUrl");
+      document.getElementById("accessCode").value = "";
+      document.getElementById("studentPill").style.display = "none";
+      if (resetBanner) {
+        document.getElementById("statusBanner").style.display = "none";
+      }
+      renderAll();
+    }
+
+    function launchPractice(fileName, title) {
+      sessionStorage.setItem("activePaperTitle", title);
+      window.location.href = `practice.html?paper=${encodeURIComponent(fileName)}`;
+    }
+
+    window.onload = () => {
+      const savedCode = sessionStorage.getItem("studentCode");
+      if (savedCode) {
+        document.getElementById("accessCode").value = savedCode;
+        checkAccess(savedCode);
+      } else {
+        renderAll();
+      }
+    };
+  </script>
+</body>
+</html>
