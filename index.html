@@ -65,6 +65,19 @@
       border: 1px solid #334155;
     }
 
+    .subsection-header {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+  margin-top: 10px;
+}
+.subsection-header:first-child { margin-top: 0; }
+
     .logout-link {
       color: #93c5fd;
       background: none;
@@ -300,6 +313,7 @@
     const WORKSHEETS = [
       { category: "java", title: "Unit 3 Class Design", file: "java-unit3.js", questions: "2 Problems", desc: "Writing classes, constructors, encapsulation, and instance methods." },
       { category: "java", title: "While Loops FRQ", file: "java-while-loops.js", questions: "4 Problems", desc: "Loop tracing, digit extraction, and algorithm implementation." },
+       { category: "java", sub: "ICSE Computer Applications", title: "ICSE 2024 Computer Applications", file: "icse-2024.js", questions: "36 Questions (100 Marks)", desc: "Full T24 861 paper: 20 MCQs, 10 short answers, and 6 Section B programs." },
       { category: "python", title: "Python Lists & Loops", file: "python-lists-loops.js", questions: "4 Problems", desc: "List slicing, iteration drills, and accumulator patterns." },
       { category: "c", title: "C Syntax & Basics", file: "c-syntax-basics.js", questions: "2 Problems", desc: "Escape sequences, format specifiers, and core program structure." }
     ];
@@ -332,15 +346,24 @@
 
     function renderGrid() {
       const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
+  grid.innerHTML = "";
 
-      const catMeta = CATEGORIES.find(c => c.id === activeTab);
-      const items = WORKSHEETS.filter(w => w.category === activeTab);
+  const catMeta = CATEGORIES.find(c => c.id === activeTab);
+  const items = WORKSHEETS.filter(w => w.category === activeTab);
+  let lastSub = null;
 
-      items.forEach(ws => {
-        const isUnlocked = currentAccess[ws.title] === true;
-        const card = document.createElement("div");
-        card.className = `ws-card ${isUnlocked ? "unlocked" : "locked"}`;
+  items.forEach(ws => {
+    if (ws.sub && ws.sub !== lastSub) {
+      lastSub = ws.sub;
+      const subHeader = document.createElement("div");
+      subHeader.className = "subsection-header";
+      subHeader.innerText = ws.sub;
+      grid.appendChild(subHeader);
+    }
+
+    const isUnlocked = currentAccess[ws.title] === true;
+    const card = document.createElement("div");
+    card.className = `ws-card ${isUnlocked ? "unlocked" : "locked"}`;
 
         card.innerHTML = `
           <div>
