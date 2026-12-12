@@ -590,6 +590,10 @@
     const script = document.createElement("script");
     script.src = paperFile;
     script.onload = () => {
+      if (window.EXAM_CONFIG) {
+  document.getElementById("paperTitle").innerText = window.EXAM_CONFIG.title || worksheetTitle;
+}
+
       if (window.QUESTIONS && window.QUESTIONS.length > 0) {
         renderQuestion();
       } else {
