@@ -65,19 +65,6 @@
       border: 1px solid #334155;
     }
 
-    .subsection-header {
-  grid-column: 1 / -1;
-  font-size: 15px;
-  font-weight: 700;
-  color: #334155;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 6px;
-  margin-top: 10px;
-}
-.subsection-header:first-child { margin-top: 0; }
-
     .logout-link {
       color: #93c5fd;
       background: none;
@@ -200,6 +187,19 @@
       gap: 18px;
     }
 
+    .subsection-header {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 12px;
+    }
+    .subsection-header:first-child { margin-top: 0; }
+
     .ws-card {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -281,7 +281,7 @@
     <section class="access-card">
       <div class="access-info">
         <h1>Enter Your Access Code</h1>
-        <p>Unlock your assigned Java, Python, or C Pbook practice sets.</p>
+        <p>Unlock your assigned Java, Python, or C PBook practice sets.</p>
       </div>
       <div class="access-form">
         <input
@@ -302,7 +302,7 @@
 
   <script>
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBYZO5qoA6VpC0sxg8-89NYxjTLxJSjmaR00KMxowirFfTmJdVB75MsBxfpMQE4n38/exec";
+    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
     const CATEGORIES = [
       { id: "java", label: "Java Practice", tagClass: "tag-java", tagText: "Java" },
@@ -310,11 +310,19 @@
       { id: "c", label: "C Practice", tagClass: "tag-c", tagText: "C" }
     ];
 
+    // IMPORTANT: 'title' must match the exact column header in your Google Sheet
     const WORKSHEETS = [
-      { category: "java", title: "Unit 3 Class Design", file: "java-unit3.js", questions: "2 Problems", desc: "Writing classes, constructors, encapsulation, and instance methods." },
-      { category: "java", title: "While Loops FRQ", file: "java-while-loops.js", questions: "4 Problems", desc: "Loop tracing, digit extraction, and algorithm implementation." },
-       { category: "java", sub: "ICSE Computer Applications", title: "ICSE 2024 Computer Applications", file: "icse-2024.js", questions: "36 Questions (100 Marks)", desc: "Full T24 861 paper: 20 MCQs, 10 short answers, and 6 Section B programs." },
+      // Java Practice - Core Java & AP CSA Subsection
+      { category: "java", sub: "Core Java & AP CSA", title: "Unit 3 Class Design", file: "java-unit3.js", questions: "2 Problems", desc: "Writing classes, constructors, encapsulation, and instance methods." },
+      { category: "java", sub: "Core Java & AP CSA", title: "While Loops FRQ", file: "java-while-loops.js", questions: "4 Problems", desc: "Loop tracing, digit extraction, and algorithm implementation." },
+
+      // Java Practice - ICSE Computer Applications Subsection
+      { category: "java", sub: "ICSE Computer Applications", title: "ICSE 2024 Computer Applications", file: "icse-2024.js", questions: "36 Questions (100 Marks)", desc: "Full T24 861 paper: 20 MCQs, 10 short answers, and 6 Section B programs." },
+
+      // Python Practice
       { category: "python", title: "Python Lists & Loops", file: "python-lists-loops.js", questions: "4 Problems", desc: "List slicing, iteration drills, and accumulator patterns." },
+
+      // C Practice
       { category: "c", title: "C Syntax & Basics", file: "c-syntax-basics.js", questions: "2 Problems", desc: "Escape sequences, format specifiers, and core program structure." }
     ];
 
@@ -346,24 +354,24 @@
 
     function renderGrid() {
       const grid = document.getElementById("cardsGrid");
-  grid.innerHTML = "";
+      grid.innerHTML = "";
 
-  const catMeta = CATEGORIES.find(c => c.id === activeTab);
-  const items = WORKSHEETS.filter(w => w.category === activeTab);
-  let lastSub = null;
+      const catMeta = CATEGORIES.find(c => c.id === activeTab);
+      const items = WORKSHEETS.filter(w => w.category === activeTab);
+      let lastSub = null;
 
-  items.forEach(ws => {
-    if (ws.sub && ws.sub !== lastSub) {
-      lastSub = ws.sub;
-      const subHeader = document.createElement("div");
-      subHeader.className = "subsection-header";
-      subHeader.innerText = ws.sub;
-      grid.appendChild(subHeader);
-    }
+      items.forEach(ws => {
+        if (ws.sub && ws.sub !== lastSub) {
+          lastSub = ws.sub;
+          const subHeader = document.createElement("div");
+          subHeader.className = "subsection-header";
+          subHeader.innerText = ws.sub;
+          grid.appendChild(subHeader);
+        }
 
-    const isUnlocked = currentAccess[ws.title] === true;
-    const card = document.createElement("div");
-    card.className = `ws-card ${isUnlocked ? "unlocked" : "locked"}`;
+        const isUnlocked = currentAccess[ws.title] === true;
+        const card = document.createElement("div");
+        card.className = `ws-card ${isUnlocked ? "unlocked" : "locked"}`;
 
         card.innerHTML = `
           <div>
@@ -379,7 +387,7 @@
           <div>
             <div class="ws-meta">
               <span>${ws.questions}</span>
-              <span>Bluebook Mode</span>
+              <span>PBook Mode</span>
             </div>
             ${isUnlocked
               ? `<button class="btn-launch open" onclick="launchPractice('${ws.file}', '${ws.title}')">Start Practice &rarr;</button>`
