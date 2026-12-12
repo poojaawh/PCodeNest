@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pbook Split-Screen Practice</title>
+  <title>PBook Split-Screen Practice</title>
   <style>
     :root {
       --navy-dark: #0f172a;
@@ -44,7 +44,7 @@
       border-bottom: 3px solid var(--blue-primary);
     }
 
-    .top-left { display: flex; align-items: center; gap: 16px; }
+    .top-left { display: flex; align-items: center; gap: 14px; }
     .btn-back {
       background: var(--navy-mid);
       color: #e2e8f0;
@@ -56,6 +56,18 @@
       font-weight: 600;
     }
     .btn-back:hover { background: #334155; }
+
+    .exam-badge {
+      display: none;
+      background: var(--blue-primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
 
     .paper-title { font-weight: 700; font-size: 16px; }
     .timer-box {
@@ -84,7 +96,7 @@
       color: #065f46;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .score-pill {
@@ -135,9 +147,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .q-badge {
@@ -149,6 +169,22 @@
       font-size: 13px;
     }
 
+    .marks-badge {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .q-sub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 14px 0;
+    }
+
     .btn-flag {
       background: white;
       border: 1px solid #cbd5e1;
@@ -156,13 +192,41 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 13px;
+      flex-shrink: 0;
     }
     .btn-flag.flagged { background: #fef3c7; border-color: #f59e0b; color: #92400e; font-weight: 600; }
 
     .prompt-text {
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.65;
       margin-bottom: 20px;
+    }
+
+    .prompt-text ul { padding-left: 20px; margin: 8px 0; }
+    .prompt-text li { margin-bottom: 6px; }
+
+    /* Styling for ICSE prompt snippets & inline code */
+    .prompt-snippet {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--blue-primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      margin: 12px 0;
+      color: #0f172a;
+    }
+
+    code.inline-code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: #be123c;
     }
 
     pre.code-block {
@@ -245,6 +309,21 @@
       border-radius: 4px;
     }
 
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .file-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
     .code-editor {
       width: 100%;
       flex: 1;
@@ -274,20 +353,29 @@
     .bottombar {
       background: #ffffff;
       border-top: 1px solid var(--border);
-      padding: 12px 24px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
-    .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      max-height: 74px;
+      overflow-y: auto;
+    }
     .nav-pill {
-      width: 32px;
-      height: 32px;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
       border-radius: 6px;
       border: 1px solid #cbd5e1;
       background: white;
       font-weight: 600;
+      font-size: 12.5px;
       cursor: pointer;
       position: relative;
     }
@@ -306,12 +394,12 @@
       right: 2px;
     }
 
-    .nav-actions { display: flex; gap: 10px; }
+    .nav-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .btn-nav {
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       border: 1px solid #cbd5e1;
       background: white;
@@ -330,6 +418,7 @@
   <header class="topbar">
     <div class="top-left">
       <button class="btn-back" onclick="window.location.href='index.html'">&larr; Portal</button>
+      <span class="exam-badge" id="examBadge"></span>
       <span class="paper-title" id="paperTitle">Loading Worksheet...</span>
     </div>
     <div class="timer-box" id="timerDisplay">00:00</div>
@@ -366,7 +455,7 @@
       window.location.href = "index.html";
     }
 
-    const worksheetTitle = sessionStorage.getItem("activePaperTitle") || "Practice Worksheet";
+    let worksheetTitle = sessionStorage.getItem("activePaperTitle") || "Practice Worksheet";
     document.getElementById("paperTitle").innerText = worksheetTitle;
 
     let currentIndex = 0;
@@ -374,28 +463,65 @@
     let flagged = {};
     let isGraded = false;
 
-    // Timer
-    let seconds = 0;
-    let timerInterval = setInterval(() => {
-      seconds++;
-      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
-      const secs = String(seconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").innerText = `${mins}:${secs}`;
-    }, 1000);
+    // Timer (elapsed count-up by default, switches to countdown if EXAM_CONFIG.durationMinutes exists)
+    let elapsedSeconds = 0;
+    let totalDurationSeconds = null;
+    let timerInterval = null;
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      if (totalDurationSeconds) {
+        const remaining = Math.max(0, totalDurationSeconds - elapsedSeconds);
+        const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const secs = String(remaining % 60).padStart(2, "0");
+        display.innerText = `${mins}:${secs} left`;
+        if (remaining === 0 && !isGraded) {
+          submitAndGrade();
+        }
+      } else {
+        const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+        const secs = String(elapsedSeconds % 60).padStart(2, "0");
+        display.innerText = `${mins}:${secs}`;
+      }
+    }
+
+    function getCorrectIndex(q) {
+      if (typeof q.correctAnswer === "string") {
+        return ["A", "B", "C", "D"].indexOf(q.correctAnswer.trim().toUpperCase());
+      }
+      return q.answer;
+    }
 
     function renderQuestion() {
       const q = window.QUESTIONS[currentIndex];
       const leftPane = document.getElementById("leftPane");
       const rightPane = document.getElementById("rightPane");
 
+      // Support both 'body' (ICSE format) and 'prompt' (standard format)
+      const promptHtml = q.body || q.prompt || "";
+      const correctIdx = getCorrectIndex(q);
+
       leftPane.innerHTML = `
         <div class="q-header">
-          <span class="q-badge">Question ${currentIndex + 1} of ${window.QUESTIONS.length}</span>
+          <div class="q-meta-left">
+            <span class="q-badge">Question ${currentIndex + 1} of ${window.QUESTIONS.length}</span>
+            ${q.marks ? `<span class="marks-badge">${q.marks} ${q.marks === 1 ? "Mark" : "Marks"}</span>` : ""}
+          </div>
           <button class="btn-flag ${flagged[currentIndex] ? "flagged" : ""}" onclick="toggleFlag()">
             ${flagged[currentIndex] ? "Flagged for Review" : "Mark for Review"}
           </button>
         </div>
-        <div class="prompt-text">${q.prompt}</div>
+        ${q.title ? `<h3 class="q-sub-title">${q.title}</h3>` : ""}
+        <div class="prompt-text">${promptHtml}</div>
         ${q.code ? `<pre class="code-block">${escapeHtml(q.code)}</pre>` : ""}
       `;
 
@@ -409,10 +535,10 @@
 
           if (isGraded) {
             extraClass += " locked-option";
-            if (idx === q.answer) {
+            if (idx === correctIdx) {
               extraClass = "correct-choice locked-option";
               statusTag = `<span class="opt-tag" style="background:#16a34a;color:white;">Correct</span>`;
-            } else if (isSelected && idx !== q.answer) {
+            } else if (isSelected && idx !== correctIdx) {
               extraClass = "wrong-choice locked-option";
               statusTag = `<span class="opt-tag" style="background:#dc2626;color:white;">Your Answer</span>`;
             }
@@ -431,19 +557,24 @@
 
         optionsHtml += `
           <div class="solution-box" id="solBox" style="display:${isGraded ? "block" : "none"};">
-            <strong>Explanation:</strong> ${q.explanation || "Correct answer is " + letters[q.answer] + "."}
+            <strong>Answer &amp; Explanation:</strong> ${q.explanation || "Correct option is " + letters[correctIdx] + "."}
           </div>
         `;
         rightPane.innerHTML = optionsHtml;
       } else {
         const savedCode = userAnswers[currentIndex] !== undefined ? userAnswers[currentIndex] : (q.starterCode || "");
         rightPane.innerHTML = `
-          <h4 style="margin-top:0;">Write your solution below:</h4>
-          <textarea class="code-editor" id="frqInput" ${isGraded ? "readonly" : ""} oninput="saveFrq(this.value)" placeholder="Write your code here...">${escapeHtml(savedCode)}</textarea>
-          <div class="solution-box" id="solBox" style="display:${isGraded ? "block" : "none"};">
-            <strong>Sample Solution (Self-Check):</strong>
-            <pre class="code-block" style="margin-top:8px;">${escapeHtml(q.sampleSolution || "")}</pre>
+          <div class="editor-header">
+            <h4 style="margin:0;">Write your solution below:</h4>
+            ${q.fileName ? `<span class="file-pill">${q.fileName}</span>` : ""}
           </div>
+          <textarea class="code-editor" id="frqInput" ${isGraded ? "readonly" : ""} oninput="saveFrq(this.value)" placeholder="Write your answer or code here...">${escapeHtml(savedCode)}</textarea>
+          ${q.sampleSolution ? `
+            <div class="solution-box" id="solBox" style="display:${isGraded ? "block" : "none"};">
+              <strong>Sample Solution (Self-Check):</strong>
+              <pre class="code-block" style="margin-top:8px;">${escapeHtml(q.sampleSolution)}</pre>
+            </div>
+          ` : ""}
         `;
       }
 
@@ -457,15 +588,16 @@
       container.innerHTML = "";
       window.QUESTIONS.forEach((q, idx) => {
         const btn = document.createElement("button");
-        const hasAns = userAnswers[idx] !== undefined && userAnswers[idx] !== "";
+        const hasAns = userAnswers[idx] !== undefined && String(userAnswers[idx]).trim() !== "" && userAnswers[idx] !== q.starterCode;
         let gradeClass = "";
 
         if (isGraded && q.type === "mcq") {
-          gradeClass = userAnswers[idx] === q.answer ? "pill-correct" : "pill-wrong";
+          gradeClass = userAnswers[idx] === getCorrectIndex(q) ? "pill-correct" : "pill-wrong";
         }
 
         btn.className = `nav-pill ${idx === currentIndex ? "active" : ""} ${hasAns ? "answered" : ""} ${gradeClass} ${flagged[idx] ? "flagged" : ""}`;
         btn.innerText = idx + 1;
+        btn.title = q.title || `Question ${idx + 1}`;
         btn.onclick = () => { currentIndex = idx; renderQuestion(); };
         container.appendChild(btn);
       });
@@ -508,12 +640,14 @@
       window.QUESTIONS.forEach((q, idx) => {
         if (q.type === "mcq") {
           totalMcq++;
-          if (userAnswers[idx] === q.answer) {
+          if (userAnswers[idx] === getCorrectIndex(q)) {
             correctMcq++;
           }
         } else {
           const ans = (userAnswers[idx] || "").trim();
-          frqSummary.push(`Q${idx + 1}: ${ans ? ans : "[No Answer]"}`);
+          const starter = (q.starterCode || "").trim();
+          const label = q.id || `Q${idx + 1}`;
+          frqSummary.push(`${label}: ${ans && ans !== starter ? ans : "[No Answer]"}`);
         }
       });
 
@@ -546,7 +680,9 @@
       const scriptUrl = sessionStorage.getItem("scriptUrl");
       const studentName = sessionStorage.getItem("studentName") || "Student";
       const studentCode = sessionStorage.getItem("studentCode") || "";
-      const timeSpent = document.getElementById("timerDisplay").innerText;
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+      const secs = String(elapsedSeconds % 60).padStart(2, "0");
+      const timeSpent = `${mins}:${secs}`;
 
       if (scriptUrl && scriptUrl.startsWith("http")) {
         try {
@@ -591,8 +727,21 @@
     script.src = paperFile;
     script.onload = () => {
       if (window.EXAM_CONFIG) {
-  document.getElementById("paperTitle").innerText = window.EXAM_CONFIG.title || worksheetTitle;
-}
+        if (window.EXAM_CONFIG.title) {
+          worksheetTitle = window.EXAM_CONFIG.title;
+          document.getElementById("paperTitle").innerText = worksheetTitle;
+        }
+        if (window.EXAM_CONFIG.badgeText) {
+          const badge = document.getElementById("examBadge");
+          badge.innerText = window.EXAM_CONFIG.badgeText;
+          badge.style.display = "inline-block";
+        }
+        if (window.EXAM_CONFIG.durationMinutes) {
+          totalDurationSeconds = window.EXAM_CONFIG.durationMinutes * 60;
+        }
+      }
+
+      startTimer();
 
       if (window.QUESTIONS && window.QUESTIONS.length > 0) {
         renderQuestion();
