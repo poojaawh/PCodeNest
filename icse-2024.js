@@ -233,7 +233,7 @@ System.out.println(color[2].length());</div>
     `,
     options: ["6", "5", "3", "2"],
     correctAnswer: "A",
-    explanation: "color[2] is "Violet", which has 6 characters."
+    explanation: "color[2] is 'Violet', which has 6 characters."
   },
   {
     id: "q1_xx",
