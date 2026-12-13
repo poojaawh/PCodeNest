@@ -1,0 +1,282 @@
+window.EXAM_CONFIG = {
+  title: "Java If-Only Challenge (No else)",
+  badgeText: "JAVA IF",
+  durationMinutes: 60,
+  storageKeyPrefix: "java_if_only_saurav"
+};
+
+window.QUESTIONS = [
+  // =========================================================================
+  // PART 1 — 10 CHALLENGING OUTPUT-FINDING QUESTIONS (if ONLY, NO else)
+  // =========================================================================
+  {
+    id: "if_out_1",
+    type: "code",
+    marks: 1,
+    fileName: "Output1.txt",
+    title: "Q1 (Output) — Sequential State Mutation",
+    body: `<p>Find the exact output. Notice every statement is a separate <code class="inline-code">if</code>.</p>`,
+    code: `int x = 10;
+if (x > 5)
+    x = x - 6;
+if (x < 6)
+    x = x * 3;
+if (x == 12)
+    x = x + 5;
+if (x > 15)
+    x = x % 6;
+System.out.println(x);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 5\nTrace: 10 -> (10>5) 4 -> (4<6) 12 -> (12==12) 17 -> (17>15) 17 % 6 = 5."
+  },
+  {
+    id: "if_out_2",
+    type: "code",
+    marks: 1,
+    fileName: "Output2.txt",
+    title: "Q2 (Output) — Semicolon Trap After if",
+    body: `<p>Predict the exact output carefully.</p>`,
+    code: `int a = 4, b = 9;
+if (a > b);
+{
+    a = a + 10;
+}
+if (a == 4)
+    b = 0;
+System.out.println(a + ":" + b);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 14:9\nThe semicolon after if (a > b); ends the if statement immediately, so { a = a + 10; } always runs."
+  },
+  {
+    id: "if_out_3",
+    type: "code",
+    marks: 1,
+    fileName: "Output3.txt",
+    title: "Q3 (Output) — Short-Circuit && Side Effect",
+    body: `<p>Find the exact output printed by Java.</p>`,
+    code: `int p = 3, q = 5;
+if (p > 4 && ++q > 5)
+    p = 20;
+if (p == 3 && q++ == 5)
+    p = p + q;
+System.out.println(p + " " + q);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 9 6\nFirst if short-circuits (p > 4 is false), so ++q never runs (q stays 5). Second if evaluates p == 3 (true) and q++ == 5 (true, then q becomes 6), so p = 3 + 6 = 9."
+  },
+  {
+    id: "if_out_4",
+    type: "code",
+    marks: 1,
+    fileName: "Output4.txt",
+    title: "Q4 (Output) — Short-Circuit || Side Effect",
+    body: `<p>Find the exact output.</p>`,
+    code: `int m = 2, n = 7;
+if (m < 5 || ++n > 10)
+    m = m + 3;
+if (m == 5 || n++ > 0)
+    n = n + 2;
+System.out.println(m + "," + n);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 5,9\nBoth || conditions short-circuit on the left operand being true, so neither ++n nor n++ executes. n becomes 7 + 2 = 9."
+  },
+  {
+    id: "if_out_5",
+    type: "code",
+    marks: 1,
+    fileName: "Output5.txt",
+    title: "Q5 (Output) — Missing Braces Trap",
+    body: `<p>Watch indentation vs. actual Java grouping.</p>`,
+    code: `int k = 8;
+if (k % 3 == 0)
+    k = k + 2;
+    k = k * 2;
+if (k > 15)
+    k = k - 5;
+System.out.println(k);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 11\nWithout braces, only k = k + 2; belongs to the first if (skipped). k = k * 2; always runs (16). Since 16 > 15, k becomes 11."
+  },
+  {
+    id: "if_out_6",
+    type: "code",
+    marks: 1,
+    fileName: "Output6.txt",
+    title: "Q6 (Output) — Assignment Inside Boolean if",
+    body: `<p>Determine what prints to the console.</p>`,
+    code: `boolean flag = false;
+int score = 10;
+if (flag = true)
+    score += 15;
+if (flag)
+    score += 5;
+if (!flag)
+    score = 0;
+System.out.println(score + " " + flag);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 30 true\nSingle '=' assigns true to flag and evaluates to true. score goes 10 -> 25 -> 30."
+  },
+  {
+    id: "if_out_7",
+    type: "code",
+    marks: 1,
+    fileName: "Output7.txt",
+    title: "Q7 (Output) — Character Arithmetic & Casting",
+    body: `<p>Find the exact printed output.</p>`,
+    code: `char ch = 'C';
+if (ch >= 'A' && ch <= 'F')
+    ch = (char)(ch + 3);
+if (ch == 'F')
+    ch = (char)(ch + 32);
+if (ch > 'a')
+    System.out.println(ch + ":" + (int)ch);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: f:102\n'C' (67) + 3 = 'F' (70). 70 + 32 = 102 ('f'). Since 'f' > 'a' (102 > 97), it prints f:102."
+  },
+  {
+    id: "if_out_8",
+    type: "code",
+    marks: 1,
+    fileName: "Output8.txt",
+    title: "Q8 (Output) — Nested if Chain",
+    body: `<p>Trace each nested condition carefully.</p>`,
+    code: `int a = 6, b = 4, c = 2;
+if (a > b)
+    if (b < c)
+        a = 100;
+if (a == 6)
+    if (b > c)
+        c = a + b;
+if (c > a)
+    a = c - b;
+System.out.println(a + "-" + b + "-" + c);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 6-4-10\nb < c is false so a stays 6. Second nested if sets c = 10. Third if sees 10 > 6 and sets a = 10 - 4 = 6."
+  },
+  {
+    id: "if_out_9",
+    type: "code",
+    marks: 1,
+    fileName: "Output9.txt",
+    title: "Q9 (Output) — Precedence Between && and ||",
+    body: `<p>Remember && has higher precedence than || in Java.</p>`,
+    code: `int x = 1, y = 2, z = 3;
+int out = 0;
+if (x == 1 || y == 99 && z == 99)
+    out += 10;
+if ((x == 1 || y == 99) && z == 99)
+    out += 20;
+if (x != 1 && y == 2 || z == 3)
+    out += 40;
+System.out.println(out);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 50\nFirst condition parses as (x==1) || (false && false) -> true (+10). Second is true && false -> false. Third parses as (false && true) || (z==3) -> true (+40)."
+  },
+  {
+    id: "if_out_10",
+    type: "code",
+    marks: 1,
+    fileName: "Output10.txt",
+    title: "Q10 (Output) — Post-Increment Inside Consecutive ifs",
+    body: `<p>Trace every increment and decrement in exact order.</p>`,
+    code: `int n = 5;
+if (n++ == 5)
+    n += 2;
+if (++n == 9)
+    n--;
+if (n-- == 8)
+    n += 10;
+System.out.println(n);`,
+    starterCode: "// Write the exact output:\n",
+    sampleSolution: "Output: 17\nn++ compares 5 == 5 (true), n becomes 6, then += 2 makes n = 8. ++n makes n = 9 (9 == 9 is true), n-- makes n = 8. n-- compares 8 == 8 (true), n becomes 7, then += 10 makes n = 17."
+  },
+
+  // =========================================================================
+  // PART 2 — 5 CHALLENGING PROGRAM-WRITING QUESTIONS (if ONLY, NO else)
+  // =========================================================================
+  {
+    id: "if_prog_1",
+    type: "code",
+    marks: 4,
+    fileName: "SecondLargestIfOnly.java",
+    title: "Q11 (Program) — Strict Second Largest of 4 Integers",
+    body: `<p>Read 4 distinct integers <code class="inline-code">a, b, c, d</code> and print the <strong>second largest</strong> value.</p><p><strong>Strict Rule:</strong> Use only <code class="inline-code">if</code> statements. Do <strong>not</strong> use <code class="inline-code">else</code>, <code class="inline-code">else if</code>, ternary <code class="inline-code">?:</code>, arrays, or <code class="inline-code">Math.max</code>.</p>`,
+    starterCode: `import java.util.Scanner;
+
+class SecondLargestIfOnly {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        int d = sc.nextInt();
+        // Use only if statements (no else)
+    }
+}`,
+    sampleSolution: `import java.util.Scanner;
+
+class SecondLargestIfOnly {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        int d = sc.nextInt();
+
+        int max1 = a;
+        if (b > max1) max1 = b;
+        if (c > max1) max1 = c;
+        if (d > max1) max1 = d;
+
+        int max2 = Integer.MIN_VALUE;
+        if (a < max1 && a > max2) max2 = a;
+        if (b < max1 && b > max2) max2 = b;
+        if (c < max1 && c > max2) max2 = c;
+        if (d < max1 && d > max2) max2 = d;
+
+        System.out.println("Second largest: " + max2);
+    }
+}`
+  },
+  {
+    id: "if_prog_2",
+    type: "code",
+    marks: 4,
+    fileName: "SortThreeIfOnly.java",
+    title: "Q12 (Program) — Sort 3 Integers In-Place",
+    body: `<p>Read 3 integers <code class="inline-code">a, b, c</code> and rearrange those variables so that <code class="inline-code">a &lt;= b &lt;= c</code>, then print them on one line.</p><p><strong>Strict Rule:</strong> Use only <code class="inline-code">if</code> statements (no <code class="inline-code">else</code>, no arrays, no loops).</p>`,
+    starterCode: `import java.util.Scanner;
+
+class SortThreeIfOnly {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        // Swap using only if statements
+    }
+}`,
+    sampleSolution: `import java.util.Scanner;
+
+class SortThreeIfOnly {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        int temp;
+
+        if (a > b) { temp = a; a = b; b = temp; }
+        if (b > c) { temp = b; b = c; c = temp; }
+        if (a > b) { temp = a; a = b; b = temp; }
+
+        System.out.println(a + " " + b + " " + c);
+    }
+}`
+  },
+  {
+    id: "if_prog_3",
+    type: "code",
+    marks: 4,
+    fileName: "TriangleClassifierIfOnly.java",
+    title: "Q13 (Program) — Triangle Validity & Type Classifier",
+    body: `<p>Read three positive integer side lengths <code class="inline-code">x, y, z</code>. Print exactly one label: <code class="inline-code">INVALID</code>, <code class="inline-code">EQUILATERAL</code>, <code class="inline-code">ISOSCELES</code>, or <code class="inline-code">SCALENE</code>.</p><p><strong>Strict Rule:</strong> Use only standalone <code class="inline-code">if</code> statements (no <code class="inline-code">else</code> or <code class="inline-code">else if</code>).</p>`,
