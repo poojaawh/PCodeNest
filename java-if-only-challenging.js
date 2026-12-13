@@ -143,3 +143,27 @@ window.QUESTIONS = [
     "fileName": "TriangleClassifierIfOnly.java",
     "title": "Q13 (Program) \u2014 Triangle Validity & Type Classifier",
     "body": "<p>Read three positive integer side lengths <code class=\"inline-code\">x, y, z</code>. Print one label: <code class=\"inline-code\">INVALID</code>, <code class=\"inline-code\">EQUILATERAL</code>, <code class=\"inline-code\">ISOSCELES</code>, or <code class=\"inline-code\">SCALENE</code>.</p><p><strong>Strict Rule:</strong> Use only standalone <code class=\"inline-code\">if</code> statements (no <code class=\"inline-code\">else</code> or <code class=\"inline-code\">else if</code>).</p>",
+"starterCode": "import java.util.Scanner;\n\nclass TriangleClassifierIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int x = sc.nextInt();\n        int y = sc.nextInt();\n        int z = sc.nextInt();\n        // Use only if statements (no else)\n    }\n}",
+"sampleSolution": "import java.util.Scanner;\n\nclass TriangleClassifierIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int x = sc.nextInt();\n        int y = sc.nextInt();\n        int z = sc.nextInt();\n\n        String result = "INVALID";\n        boolean valid = (x > 0 && y > 0 && z > 0 && x + y > z && y + z > x && x + z > y);\n\n        if (valid && x == y && y == z)\n            result = "EQUILATERAL";\n        if (valid && ((x == y && y != z) || (y == z && z != x) || (x == z && x != y)))\n            result = "ISOSCELES";\n        if (valid && x != y && y != z && x != z)\n            result = "SCALENE";\n\n        System.out.println(result);\n    }\n}"
+},
+{
+"id": "if_prog_4",
+"type": "code",
+"marks": 4,
+"fileName": "ElectricitySlabIfOnly.java",
+"title": "Q14 (Program) \u2014 Progressive Electricity Bill Calculator",
+"body": "Read integer units consumed (<code class="inline-code">units >= 0) and calculate the bill: first 100 units at Rs. 2/unit, next 150 units (101\u2013250) at Rs. 5/unit, and units above 250 at Rs. 8/unit. Add a 10% surcharge if the base bill exceeds Rs. 1500.Strict Rule: Use only <code class="inline-code">if statements (zero <code class="inline-code">else blocks).",
+"starterCode": "import java.util.Scanner;\n\nclass ElectricitySlabIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int units = sc.nextInt();\n        // Compute bill using only if statements\n    }\n}",
+"sampleSolution": "import java.util.Scanner;\n\nclass ElectricitySlabIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int units = sc.nextInt();\n        double bill = 0.0;\n\n        if (units <= 100)\n            bill = units * 2.0;\n        if (units > 100 && units <= 250)\n            bill = 200.0 + (units - 100) * 5.0;\n        if (units > 250)\n            bill = 200.0 + 750.0 + (units - 250) * 8.0;\n        if (bill > 1500.0)\n            bill = bill * 1.10;\n\n        System.out.println("Bill: Rs. " + bill);\n    }\n}"
+},
+{
+"id": "if_prog_5",
+"type": "code",
+"marks": 4,
+"fileName": "ValidDateIfOnly.java",
+"title": "Q15 (Program) \u2014 Calendar Date Validator (With Leap Year)",
+"body": "Read three integers <code class="inline-code">day, <code class="inline-code">month, and <code class="inline-code">year (<code class="inline-code">year >= 1). Print <code class="inline-code">VALID if it is a real Gregorian calendar date (including leap years: divisible by 4 and not 100, or divisible by 400), and <code class="inline-code">INVALID otherwise.Strict Rule: Use only <code class="inline-code">if statements (no <code class="inline-code">else, no <code class="inline-code">switch, no arrays).",
+"starterCode": "import java.util.Scanner;\n\nclass ValidDateIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int day = sc.nextInt();\n        int month = sc.nextInt();\n        int year = sc.nextInt();\n        // Validate date using only if statements\n    }\n}",
+"sampleSolution": "import java.util.Scanner;\n\nclass ValidDateIfOnly {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int day = sc.nextInt();\n        int month = sc.nextInt();\n        int year = sc.nextInt();\n\n        boolean isLeap = (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);\n        int maxDays = 0;\n\n        if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)\n            maxDays = 31;\n        if (month == 4 || month == 6 || month == 9 || month == 11)\n            maxDays = 30;\n        if (month == 2 && !isLeap)\n            maxDays = 28;\n        if (month == 2 && isLeap)\n            maxDays = 29;\n\n        String status = "INVALID";\n        if (year >= 1 && maxDays > 0 && day >= 1 && day <= maxDays)\n            status = "VALID";\n\n        System.out.println(status);\n    }\n}"
+}
+];
