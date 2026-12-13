@@ -15,7 +15,7 @@ window.QUESTIONS = [
     marks: 1,
     fileName: "Output1.txt",
     title: "Q1 (Output) — Sequential State Mutation",
-    body: `<p>Find the exact output. Notice every statement is a separate <code class="inline-code">if</code>.</p>`,
+    body: "<p>Find the exact output. Notice every statement is a separate <code class=\"inline-code\">if</code>.</p>",
     code: `int x = 10;
 if (x > 5)
     x = x - 6;
@@ -35,7 +35,7 @@ System.out.println(x);`,
     marks: 1,
     fileName: "Output2.txt",
     title: "Q2 (Output) — Semicolon Trap After if",
-    body: `<p>Predict the exact output carefully.</p>`,
+    body: "<p>Predict the exact output carefully.</p>",
     code: `int a = 4, b = 9;
 if (a > b);
 {
@@ -53,7 +53,7 @@ System.out.println(a + ":" + b);`,
     marks: 1,
     fileName: "Output3.txt",
     title: "Q3 (Output) — Short-Circuit && Side Effect",
-    body: `<p>Find the exact output printed by Java.</p>`,
+    body: "<p>Find the exact output printed by Java.</p>",
     code: `int p = 3, q = 5;
 if (p > 4 && ++q > 5)
     p = 20;
@@ -69,7 +69,7 @@ System.out.println(p + " " + q);`,
     marks: 1,
     fileName: "Output4.txt",
     title: "Q4 (Output) — Short-Circuit || Side Effect",
-    body: `<p>Find the exact output.</p>`,
+    body: "<p>Find the exact output.</p>",
     code: `int m = 2, n = 7;
 if (m < 5 || ++n > 10)
     m = m + 3;
@@ -85,7 +85,7 @@ System.out.println(m + "," + n);`,
     marks: 1,
     fileName: "Output5.txt",
     title: "Q5 (Output) — Missing Braces Trap",
-    body: `<p>Watch indentation vs. actual Java grouping.</p>`,
+    body: "<p>Watch indentation vs. actual Java grouping.</p>",
     code: `int k = 8;
 if (k % 3 == 0)
     k = k + 2;
@@ -102,7 +102,7 @@ System.out.println(k);`,
     marks: 1,
     fileName: "Output6.txt",
     title: "Q6 (Output) — Assignment Inside Boolean if",
-    body: `<p>Determine what prints to the console.</p>`,
+    body: "<p>Determine what prints to the console.</p>",
     code: `boolean flag = false;
 int score = 10;
 if (flag = true)
@@ -121,7 +121,7 @@ System.out.println(score + " " + flag);`,
     marks: 1,
     fileName: "Output7.txt",
     title: "Q7 (Output) — Character Arithmetic & Casting",
-    body: `<p>Find the exact printed output.</p>`,
+    body: "<p>Find the exact printed output.</p>",
     code: `char ch = 'C';
 if (ch >= 'A' && ch <= 'F')
     ch = (char)(ch + 3);
@@ -138,7 +138,7 @@ if (ch > 'a')
     marks: 1,
     fileName: "Output8.txt",
     title: "Q8 (Output) — Nested if Chain",
-    body: `<p>Trace each nested condition carefully.</p>`,
+    body: "<p>Trace each nested condition carefully.</p>",
     code: `int a = 6, b = 4, c = 2;
 if (a > b)
     if (b < c)
@@ -158,7 +158,7 @@ System.out.println(a + "-" + b + "-" + c);`,
     marks: 1,
     fileName: "Output9.txt",
     title: "Q9 (Output) — Precedence Between && and ||",
-    body: `<p>Remember && has higher precedence than || in Java.</p>`,
+    body: "<p>Remember && has higher precedence than || in Java.</p>",
     code: `int x = 1, y = 2, z = 3;
 int out = 0;
 if (x == 1 || y == 99 && z == 99)
@@ -177,7 +177,7 @@ System.out.println(out);`,
     marks: 1,
     fileName: "Output10.txt",
     title: "Q10 (Output) — Post-Increment Inside Consecutive ifs",
-    body: `<p>Trace every increment and decrement in exact order.</p>`,
+    body: "<p>Trace every increment and decrement in exact order.</p>",
     code: `int n = 5;
 if (n++ == 5)
     n += 2;
@@ -199,7 +199,7 @@ System.out.println(n);`,
     marks: 4,
     fileName: "SecondLargestIfOnly.java",
     title: "Q11 (Program) — Strict Second Largest of 4 Integers",
-    body: `<p>Read 4 distinct integers <code class="inline-code">a, b, c, d</code> and print the <strong>second largest</strong> value.</p><p><strong>Strict Rule:</strong> Use only <code class="inline-code">if</code> statements. Do <strong>not</strong> use <code class="inline-code">else</code>, <code class="inline-code">else if</code>, ternary <code class="inline-code">?:</code>, arrays, or <code class="inline-code">Math.max</code>.</p>`,
+    body: "<p>Read 4 distinct integers <code class=\"inline-code\">a, b, c, d</code> and print the <strong>second largest</strong> value.</p><p><strong>Strict Rule:</strong> Use only <code class=\"inline-code\">if</code> statements. Do <strong>not</strong> use <code class=\"inline-code\">else</code>, <code class=\"inline-code\">else if</code>, ternary <code class=\"inline-code\">?:</code>, arrays, or <code class=\"inline-code\">Math.max</code>.</p>",
     starterCode: `import java.util.Scanner;
 
 class SecondLargestIfOnly {
@@ -243,7 +243,7 @@ class SecondLargestIfOnly {
     marks: 4,
     fileName: "SortThreeIfOnly.java",
     title: "Q12 (Program) — Sort 3 Integers In-Place",
-    body: `<p>Read 3 integers <code class="inline-code">a, b, c</code> and rearrange those variables so that <code class="inline-code">a &lt;= b &lt;= c</code>, then print them on one line.</p><p><strong>Strict Rule:</strong> Use only <code class="inline-code">if</code> statements (no <code class="inline-code">else</code>, no arrays, no loops).</p>`,
+    body: "<p>Read 3 integers <code class=\"inline-code\">a, b, c</code> and rearrange those variables so that <code class=\"inline-code\">a &lt;= b &lt;= c</code>, then print them on one line.</p><p><strong>Strict Rule:</strong> Use only <code class=\"inline-code\">if</code> statements (no <code class=\"inline-code\">else</code>, no arrays, no loops).</p>",
     starterCode: `import java.util.Scanner;
 
 class SortThreeIfOnly {
@@ -279,4 +279,3 @@ class SortThreeIfOnly {
     marks: 4,
     fileName: "TriangleClassifierIfOnly.java",
     title: "Q13 (Program) — Triangle Validity & Type Classifier",
-    body: `<p>Read three positive integer side lengths <code class="inline-code">x, y, z</code>. Print exactly one label: <code class="inline-code">INVALID</code>, <code class="inline-code">EQUILATERAL</code>, <code class="inline-code">ISOSCELES</code>, or <code class="inline-code">SCALENE</code>.</p><p><strong>Strict Rule:</strong> Use only standalone <code class="inline-code">if</code> statements (no <code class="inline-code">else</code> or <code class="inline-code">else if</code>).</p>`,
