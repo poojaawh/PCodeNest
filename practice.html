@@ -347,6 +347,8 @@
     .btn-run:disabled { opacity: 0.6; cursor: wait; }
     .btn-run-py { background: #2563eb; }
     .btn-run-py:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-run-c { background: #0d9488; }
+    .btn-run-c:hover:not(:disabled) { background: #0f766e; }
 
     .btn-reset {
       background: white;
@@ -622,8 +624,12 @@
       if (fname.endsWith(".py")) return "python";
       if (fname.endsWith(".c")) return "c";
       if (fname.endsWith(".cpp")) return "cpp";
-      const cfgLang = (window.EXAM_CONFIG && window.EXAM_CONFIG.language || "").toLowerCase();
+      const cfgLang = ((window.EXAM_CONFIG && window.EXAM_CONFIG.language) || "").toLowerCase();
       if (cfgLang) return cfgLang;
+      const pfile = (paperFile || "").toLowerCase();
+      if (pfile.startsWith("c-") || pfile.includes("-c-") || pfile.includes("c_prog")) return "c";
+      if (pfile.includes("python")) return "python";
+      if (pfile.includes("java")) return "java";
       return null;
     }
 
@@ -721,9 +727,15 @@
           runBtnHtml = `<button type="button" class="btn-run" id="btnRunCode" onclick="runStudentCode()">&#9654; Run Java Code</button>`;
         } else if (lang === "python") {
           runBtnHtml = `<button type="button" class="btn-run btn-run-py" id="btnRunCode" onclick="runStudentCode()">&#9654; Run Python Code</button>`;
-        } else if (lang === "c" || lang === "cpp") {
-          runBtnHtml = `<button type="button" class="btn-run" id="btnRunCode" onclick="runStudentCode()">&#9654; Run ${lang.toUpperCase()} Code</button>`;
+        } else if (lang === "c") {
+          runBtnHtml = `<button type="button" class="btn-run btn-run-c" id="btnRunCode" onclick="runStudentCode()">&#9654; Run C Code</button>`;
+        } else if (lang === "cpp") {
+          runBtnHtml = `<button type="button" class="btn-run btn-run-c" id="btnRunCode" onclick="runStudentCode()">&#9654; Run C++ Code</button>`;
         }
+
+        const stdinPlaceholder = lang === "c" || lang === "cpp"
+          ? "Enter scanf() input values here (separated by spaces or newlines)..."
+          : "Enter Scanner / input() values here (one per line)...";
 
         let autoVerdictHtml = "";
         if (isGraded && isAutoOutputQuestion(q)) {
@@ -748,7 +760,7 @@
               <div class="runner-io-grid">
                 <div class="runner-col">
                   <div class="runner-label"><span>Program Input (stdin)</span></div>
-                  <textarea class="stdin-box" id="stdinInput" oninput="saveStdin(this.value)" placeholder="Enter Scanner / input() values here (one per line)...">${escapeHtml(savedStdin)}</textarea>
+                  <textarea class="stdin-box" id="stdinInput" oninput="saveStdin(this.value)" placeholder="${stdinPlaceholder}">${escapeHtml(savedStdin)}</textarea>
                 </div>
                 <div class="runner-col">
                   <div class="runner-label">
@@ -812,11 +824,16 @@
       let sourceCode = codeEl.value;
       const stdinVal = stdinEl ? stdinEl.value : "";
 
-      // If student is testing a snippet on an output question without a class wrapper, wrap it automatically
+      // Auto-wrap snippet if student tests an output-tracing snippet without a full main wrapper
       if (lang === "java" && !/\bclass\s+[A-Za-z0-9_]+/.test(sourceCode) && q.code) {
         const candidate = sourceCode.trim() && !sourceCode.trim().startsWith("//") ? sourceCode : q.code;
         if (!/\bclass\s+[A-Za-z0-9_]+/.test(candidate)) {
           sourceCode = `public class Main {\n    public static void main(String[] args) {\n${candidate}\n    }\n}`;
+        }
+      } else if (lang === "c" && !/\bmain\s*\(/.test(sourceCode) && q.code) {
+        const candidate = sourceCode.trim() && !sourceCode.trim().startsWith("//") ? sourceCode : q.code;
+        if (!/\bmain\s*\(/.test(candidate)) {
+          sourceCode = `#include <stdio.h>\n#include <math.h>\n\nint main() {\n${candidate}\n    return 0;\n}`;
         }
       }
 
@@ -830,7 +847,7 @@
       const cfg = runtimeMap[lang];
       runBtn.disabled = true;
       outEl.style.color = "#93c5fd";
-      outEl.textContent = `Running ${lang.toUpperCase()}...`;
+      outEl.textContent = `Compiling & running ${lang.toUpperCase()}...`;
 
       try {
         const res = await fetch("https://emkc.org/api/v2/piston/execute", {
