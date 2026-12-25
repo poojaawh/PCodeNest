@@ -181,11 +181,10 @@ sampleSolution: "public class SubstringCounter {\n    public static int countMat
 id: "Q14",
 type: "frq",
 marks: 4,
-title: "Q14 - Right-Aligned Number Triangle Pattern",
+title: "Q14 - Number Triangle Pattern",
 fileName: "NumberTriangle.java",
 prompt: "Complete printTriangle(int rows) using nested for loops to print a number triangle where row r prints the digits 1 through r.
-For rows = 4, output:
-<pre class="prompt-snippet">1\n12\n123\n1234",
+For rows = 4, output:<pre class="prompt-snippet">1\n12\n123\n1234",
 starterCode: "public class NumberTriangle {\n    public static void printTriangle(int rows) {\n        // Write your nested for loops here\n    }\n\n    public static void main(String[] args) {\n        printTriangle(4);\n    }\n}",
 sampleSolution: "public class NumberTriangle {\n    public static void printTriangle(int rows) {\n        for (int r = 1; r <= rows; r++) {\n            for (int c = 1; c <= r; c++) {\n                System.out.print(c);\n            }\n            System.out.println();\n        }\n    }\n\n    public static void main(String[] args) {\n        printTriangle(4);\n    }\n}"
 },
