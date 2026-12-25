@@ -315,17 +315,19 @@ type: "frq",
 marks: 4,
 title: "Q12 - Harmonic Series Sum",
 fileName: "HarmonicSum.java",
-prompt: Write a method <code>harmonicSum(int n)</code> that uses a <code>for</code> loop to compute and return the sum of the first <code>n</code> terms of the harmonic series as a <code>double</code>:<br><pre class="prompt-snippet">1 + 1/2 + 1/3 + 1/4 + ... + 1/n</pre>Be careful to avoid integer division.,
+prompt: `Write a method <code>harmonicSum(int n)</code> that uses a <code>for</code> loop to compute and return the sum of the first <code>n</code> terms of the harmonic series as a <code>double</code>:<br><pre class="prompt-snippet">1 + 1/2 + 1/3 + 1/4 + ... + 1/n</pre>Be careful to avoid integer division.,`
 starterCode: `public class HarmonicSum {
 public static double harmonicSum(int n) {
 // Write your for loop solution here
 return 0.0;
 }
+
 public static void main(String[] args) {
 System.out.println(harmonicSum(4)); // Expected: 2.083333333333333
 System.out.println(harmonicSum(1)); // Expected: 1.0
 }
-}, sampleSolution: public class HarmonicSum {
+}`,
+  sampleSolution: `public class HarmonicSum {
 public static double harmonicSum(int n) {
 double sum = 0.0;
 for (int i = 1; i <= n; i++) {
@@ -337,7 +339,15 @@ public static void main(String[] args) {
 System.out.println(harmonicSum(4));
 System.out.println(harmonicSum(1));
 }
-}}, { id: "Q13", type: "frq", marks: 4, title: "Q13 - Compound Depreciation Value", fileName: "AssetDepreciation.java", prompt:A piece of equipment starts at value initialValue and loses ratePercent percent of its current value each year.
+}`
+},
+{ 
+  id: "Q13", 
+    type: "frq",
+    marks: 4, 
+    title: "Q13 - Compound Depreciation Value", 
+    fileName: "AssetDepreciation.java", 
+    prompt: `A piece of equipment starts at value initialValue and loses ratePercent percent of its current value each year.
 Complete valueAfterYears(double initialValue, double ratePercent, int years) using a for loop to return its value after years years., starterCode: public class AssetDepreciation {
 public static double valueAfterYears(double initialValue, double ratePercent, int years) {
 // Write your for loop solution here
@@ -347,7 +357,8 @@ public static void main(String[] args) {
 System.out.println(valueAfterYears(1000.0, 10.0, 2)); // Expected: 810.0
 System.out.println(valueAfterYears(500.0, 20.0, 0));  // Expected: 500.0
 }
-}, sampleSolution: public class AssetDepreciation {
+}`, 
+    sampleSolution: `public class AssetDepreciation {
 public static double valueAfterYears(double initialValue, double ratePercent, int years) {
 double value = initialValue;
 double factor = 1.0 - (ratePercent / 100.0);
@@ -356,11 +367,20 @@ value *= factor;
 }
 return value;
 }
+
 public static void main(String[] args) {
 System.out.println(valueAfterYears(1000.0, 10.0, 2));
 System.out.println(valueAfterYears(500.0, 20.0, 0));
 }
-}}, { id: "Q14", type: "frq", marks: 4, title: "Q14 - Count Pythagorean Triples", fileName: "PythagoreanTriples.java", prompt:Complete countTriples(int maxSide) using nested for loops to count how many integer triples (a, b, c) satisfy:
+}`
+}, 
+{
+  id: "Q14", 
+    type: "frq", 
+    marks: 4, 
+    title: "Q14 - Count Pythagorean Triples", 
+    fileName: "PythagoreanTriples.java", 
+    prompt:`Complete countTriples(int maxSide) using nested for loops to count how many integer triples (a, b, c) satisfy:
 1 ≤ a < b < c ≤ maxSide   and   a² + b² = c²Example: For maxSide = 10, there are 2 triples: (3, 4, 5) and (6, 8, 10)., starterCode: public class PythagoreanTriples {
 public static int countTriples(int maxSide) {
 // Write your nested for loops here
@@ -370,7 +390,7 @@ public static void main(String[] args) {
 System.out.println(countTriples(10)); // Expected: 2
 System.out.println(countTriples(15)); // Expected: 4
 }
-}, sampleSolution: public class PythagoreanTriples {
+}`, sampleSolution:` public class PythagoreanTriples {
 public static int countTriples(int maxSide) {
 int count = 0;
 for (int a = 1; a <= maxSide; a++) {
@@ -388,14 +408,22 @@ public static void main(String[] args) {
 System.out.println(countTriples(10));
 System.out.println(countTriples(15));
 }
-}}, { id: "Q15", type: "frq", marks: 4, title: "Q15 - Second Largest of N User Inputs", fileName: "SecondLargest.java", prompt:Complete main so it reads an integer n (n ≥ 2) from standard input using Scanner, then uses a for loop to read n distinct integers and prints the second largest value.
+}`
+}, 
+{ 
+  id: "Q15", 
+    type: "frq", 
+    marks: 4, 
+    title: "Q15 - Second Largest of N User Inputs", 
+    fileName: "SecondLargest.java", 
+    prompt:`Complete main so it reads an integer n (n ≥ 2) from standard input using Scanner, then uses a for loop to read n distinct integers and prints the second largest value.
 Test in the runner by entering 5 12 45 7 38 29 in the Program Input box (Expected output: 38)., starterCode: import java.util.Scanner;
 public class SecondLargest {
 public static void main(String[] args) {
 Scanner sc = new Scanner(System.in);
 // Read n, then read n integers using a for loop and print the second largest
 }
-}, sampleSolution: import java.util.Scanner;
+}`, sampleSolution: `import java.util.Scanner;
 public class SecondLargest {
 public static void main(String[] args) {
 Scanner sc = new Scanner(System.in);
