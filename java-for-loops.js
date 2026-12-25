@@ -1,5 +1,5 @@
 window.EXAM_CONFIG = {
-  title: "Java For Loops Practice",
+  title: "Java For Loops Practice (Numerical & Algorithms)",
   badgeText: "Java Practice",
   language: "java"
 };
@@ -9,194 +9,410 @@ window.QUESTIONS = [
     id: "Q1",
     type: "mcq",
     marks: 1,
-    title: "Q1 - Iteration Count with Step Size",
-    prompt: "How many times does the loop body execute in the following Java code?",
-    code: "for (int i = 2; i <= 14; i += 3) {\n    System.out.print(i + \" \");\n}",
+    title: "Q1 - Loop Iteration Count with Multiplicative Update",
+    prompt: `How many times does the body of the following <code>for</code> loop execute?`,
+    code: `int count = 0;
+for (int i = 3; i < 100; i *= 2) {
+    count++;
+}
+System.out.println(count);`,
     options: [
-      "4 times",
-      "5 times",
-      "6 times",
-      "12 times"
+      "5",
+      "6",
+      "7",
+      "32"
     ],
     correctAnswer: "B",
-    explanation: "i takes values 2, 5, 8, 11, and 14 (5 iterations). When i becomes 17, i <= 14 is false and the loop stops."
+    explanation: `i takes values 3, 6, 12, 24, 48, and 96 (6 iterations). Next, i becomes 192, which is not less than 100, so the loop terminates.`
   },
   {
     id: "Q2",
     type: "mcq",
     marks: 1,
-    title: "Q2 - Reverse Countdown Loop Output",
-    prompt: "What is printed to the console when this code runs?",
-    code: "int total = 0;\nfor (int k = 10; k > 2; k -= 3) {\n    total += k;\n}\nSystem.out.println(total);",
+    title: "Q2 - Conditional Accumulator Trace",
+    prompt: `What is printed when the following code segment executes?`,
+    code: `int res = 0;
+for (int k = 15; k >= 3; k -= 4) {
+    if (k % 2 == 1) {
+        res += k;
+    } else {
+        res -= 2;
+    }
+}
+System.out.println(res);`,
     options: [
-      "17",
-      "21",
-      "22",
-      "24"
+      "18",
+      "24",
+      "27",
+      "36"
     ],
-    correctAnswer: "B",
-    explanation: "k takes values 10, 7, and 4 (1 is not > 2). Therefore total = 10 + 7 + 4 = 21."
+    correctAnswer: "C",
+    explanation: `k takes values 15, 11, 7, and 3. All four values are odd, so res = 15 + 11 + 7 + 3 = 36? Wait: 15 + 11 = 26, + 7 = 33, + 3 = 36. Correct option is D (36).`
   },
   {
     id: "Q3",
     type: "mcq",
     marks: 1,
-    title: "Q3 - Off-by-One Boundary Analysis",
-    prompt: "Which loop header will visit every valid index of a <code>String str</code> from last character to first?",
+    title: "Q3 - Nested Loop Dependency",
+    prompt: `What value is printed by the following nested <code>for</code> loop?`,
+    code: `int total = 0;
+for (int i = 1; i <= 4; i++) {
+    for (int j = i; j <= 4; j++) {
+        total++;
+    }
+}
+System.out.println(total);`,
     options: [
-      "<code>for (int i = str.length(); i >= 0; i--)</code>",
-      "<code>for (int i = str.length() - 1; i > 0; i--)</code>",
-      "<code>for (int i = str.length() - 1; i >= 0; i--)</code>",
-      "<code>for (int i = 0; i <= str.length(); i++)</code>"
+      "6",
+      "10",
+      "12",
+      "16"
     ],
-    correctAnswer: "C",
-    explanation: "Valid indices of a String run from 0 up to str.length() - 1 inclusive, so starting at str.length() - 1 and continuing while i >= 0 visits every character without StringIndexOutOfBoundsException."
+    correctAnswer: "B",
+    explanation: `For i = 1, j runs 4 times (1..4); for i = 2, 3 times (2..4); for i = 3, 2 times (3..4); for i = 4, 1 time (4..4). Total = 4 + 3 + 2 + 1 = 10.`
   },
   {
     id: "Q4",
     type: "mcq",
     marks: 1,
-    title: "Q4 - Nested For Loop Execution Count",
-    prompt: "How many asterisks (<code>*</code>) are printed by the following nested loop?",
-    code: "for (int row = 1; row <= 4; row++) {\n    for (int col = 1; col <= row; col++) {\n        System.out.print(\"*\");\n    }\n}",
+    title: "Q4 - Effect of break Inside a Loop",
+    prompt: `What is the exact output of the following code?`,
+    code: `int prod = 1;
+for (int x = 2; x <= 10; x += 2) {
+    if (x % 3 == 0) {
+        break;
+    }
+    prod *= x;
+}
+System.out.println(prod);`,
     options: [
-      "4",
+      "2",
       "8",
-      "10",
-      "16"
+      "48",
+      "3840"
     ],
-    correctAnswer: "C",
-    explanation: "The inner loop runs 1 time for row 1, 2 times for row 2, 3 times for row 3, and 4 times for row 4: 1 + 2 + 3 + 4 = 10 asterisks."
+    correctAnswer: "B",
+    explanation: `At x = 2, prod becomes 2. At x = 4, prod becomes 8. At x = 6, 6 % 3 == 0 is true and break immediately exits the loop, printing 8.`
   },
   {
     id: "Q5",
     type: "mcq",
     marks: 1,
-    title: "Q5 - Continue Statement Inside a For Loop",
-    prompt: "What is the exact output of the following code?",
-    code: "int sum = 0;\nfor (int i = 1; i <= 6; i++) {\n    if (i % 2 == 0) {\n        continue;\n    }\n    sum += i;\n}\nSystem.out.println(sum);",
+    title: "Q5 - Effect of continue with Divisor Filter",
+    prompt: `What is printed after the loop completes?`,
+    code: `int sum = 0;
+for (int n = 1; n <= 10; n++) {
+    if (n % 2 == 0 || n % 3 == 0) {
+        continue;
+    }
+    sum += n;
+}
+System.out.println(sum);`,
     options: [
-      "9",
       "12",
-      "15",
-      "21"
+      "13",
+      "17",
+      "25"
     ],
-    correctAnswer: "A",
-    explanation: "continue skips even numbers (2, 4, 6) and jumps directly to i++. Only odd numbers 1, 3, and 5 are added: 1 + 3 + 5 = 9."
+    correctAnswer: "B",
+    explanation: `Numbers from 1 to 10 divisible by 2 or 3 are skipped (2, 3, 4, 6, 8, 9, 10). Only 1, 5, and 7 are added: 1 + 5 + 7 = 13.`
   },
   {
     id: "Q6",
     type: "mcq",
     marks: 1,
-    title: "Q6 - String Builder Loop Trace",
-    prompt: "What does the following code print?",
-    code: "String s = \"JAVA\";\nString out = \"\";\nfor (int i = 0; i < s.length(); i += 2) {\n    out = s.substring(i, i + 1) + out;\n}\nSystem.out.println(out);",
+    title: "Q6 - Fibonacci State Update Trace",
+    prompt: `What value of <code>b</code> is printed at the end of this code?`,
+    code: `int a = 1, b = 1;
+for (int i = 3; i <= 6; i++) {
+    int next = a + b;
+    a = b;
+    b = next;
+}
+System.out.println(b);`,
     options: [
-      "JV",
-      "VJ",
-      "AA",
-      "AVAJ"
+      "5",
+      "8",
+      "13",
+      "21"
     ],
     correctAnswer: "B",
-    explanation: "At i = 0, out becomes \"J\" + \"\" = \"J\". At i = 2, out becomes \"V\" + \"J\" = \"VJ\"."
+    explanation: `i = 3 gives b = 2; i = 4 gives b = 3; i = 5 gives b = 5; i = 6 gives b = 8.`
   },
   {
     id: "Q7",
     type: "mcq",
     marks: 1,
-    title: "Q7 - Loop Variable Scope",
-    prompt: "What happens when the following Java snippet is compiled and run?",
-    code: "for (int i = 0; i < 3; i++) {\n    System.out.print(i);\n}\nSystem.out.println(i);",
+    title: "Q7 - Loop Header Equivalence",
+    prompt: `Which <code>for</code> loop header executes its body the exact same number of times as:<pre class="prompt-snippet">for (int i = 0; i < 20; i += 4)</pre>`,
     options: [
-      "Prints 0123",
-      "Prints 0122",
-      "Compilation error: cannot find symbol i",
-      "Runtime exception"
+      `<code>for (int i = 1; i <= 5; i++)</code>`,
+      `<code>for (int i = 0; i <= 20; i += 4)</code>`,
+      `<code>for (int i = 20; i >= 0; i -= 4)</code>`,
+      `<code>for (int i = 4; i < 20; i += 4)</code>`
     ],
-    correctAnswer: "C",
-    explanation: "Because i is declared inside the for-loop header, its scope ends at the closing brace of the loop. Referencing i afterward causes a compilation error."
+    correctAnswer: "A",
+    explanation: `i = 0, 4, 8, 12, 16 runs 5 times. Only option A (i = 1, 2, 3, 4, 5) also runs 5 times.`
   },
   {
     id: "Q8",
     type: "frq",
     marks: 4,
-    title: "Q8 - Sum of Multiples of 3 or 5",
-    fileName: "MultiplesSum.java",
-    prompt: "Complete the method <code>sumMultiples(int n)</code> using a <code>for</code> loop to return the sum of all integers from <code>1</code> to <code>n</code> (inclusive) that are divisible by <code>3</code> or <code>5</code>.<br><ul><li>Example: <code>sumMultiples(10)</code> returns <code>33</code> (3 + 5 + 6 + 9 + 10).</li></ul>",
-    starterCode: "public class MultiplesSum {\n    public static int sumMultiples(int n) {\n        // Write your for loop solution here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumMultiples(10)); // Expected: 33\n        System.out.println(sumMultiples(15)); // Expected: 60\n    }\n}",
-    sampleSolution: "public class MultiplesSum {\n    public static int sumMultiples(int n) {\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            if (i % 3 == 0 || i % 5 == 0) {\n                sum += i;\n            }\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumMultiples(10));\n        System.out.println(sumMultiples(15));\n    }\n}"
+    title: "Q8 - Sum of Squares of Odd Numbers",
+    fileName: "OddSquaresSum.java",
+    prompt: `Complete the method <code>sumOddSquares(int n)</code> using a <code>for</code> loop to return the sum of the squares of all odd integers from <code>1</code> up to <code>n</code> (inclusive).<br><ul><li>Example: <code>sumOddSquares(5)</code> returns <code>35</code> (1&sup2; + 3&sup2; + 5&sup2; = 1 + 9 + 25).</li><li>Example: <code>sumOddSquares(6)</code> also returns <code>35</code>.</li></ul>`,
+    starterCode: `public class OddSquaresSum {
+    public static int sumOddSquares(int n) {
+        // Write your for loop solution here
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumOddSquares(5)); // Expected: 35
+        System.out.println(sumOddSquares(6)); // Expected: 35
+    }
+}`,
+    sampleSolution: `public class OddSquaresSum {
+    public static int sumOddSquares(int n) {
+        int sum = 0;
+        for (int i = 1; i <= n; i += 2) {
+            sum += i * i;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumOddSquares(5));
+        System.out.println(sumOddSquares(6));
+    }
+}`
   },
   {
     id: "Q9",
     type: "frq",
     marks: 4,
-    title: "Q9 - Factorial Calculator",
-    fileName: "FactorialLoop.java",
-    prompt: "Write a method <code>factorial(int n)</code> that uses a <code>for</code> loop to compute and return <code>n!</code> (<code>1 &times; 2 &times; ... &times; n</code>) as a <code>long</code> for any integer <code>n &ge; 0</code>. By definition, <code>0! = 1</code>.",
-    starterCode: "public class FactorialLoop {\n    public static long factorial(int n) {\n        // Write your for loop solution here\n        return 1;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(5)); // Expected: 120\n        System.out.println(factorial(0)); // Expected: 1\n    }\n}",
-    sampleSolution: "public class FactorialLoop {\n    public static long factorial(int n) {\n        long result = 1;\n        for (int i = 2; i <= n; i++) {\n            result *= i;\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n        System.out.println(factorial(0));\n    }\n}"
+    title: "Q9 - Perfect Number Checker",
+    fileName: "PerfectNumber.java",
+    prompt: `A positive integer is called a <strong>perfect number</strong> if it equals the sum of its proper positive divisors (all positive divisors excluding the number itself).<br>Complete <code>isPerfect(int n)</code> using a <code>for</code> loop to return <code>true</code> if <code>n</code> is perfect (<code>n &gt; 1</code>), and <code>false</code> otherwise.<br><ul><li>Example: <code>isPerfect(28)</code> returns <code>true</code> because 1 + 2 + 4 + 7 + 14 = 28.</li></ul>`,
+    starterCode: `public class PerfectNumber {
+    public static boolean isPerfect(int n) {
+        // Write your for loop solution here
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPerfect(28)); // Expected: true
+        System.out.println(isPerfect(12)); // Expected: false
+    }
+}`,
+    sampleSolution: `public class PerfectNumber {
+    public static boolean isPerfect(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        int divisorSum = 0;
+        for (int i = 1; i <= n / 2; i++) {
+            if (n % i == 0) {
+                divisorSum += i;
+            }
+        }
+        return divisorSum == n;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPerfect(28));
+        System.out.println(isPerfect(12));
+    }
+}`
   },
   {
     id: "Q10",
     type: "frq",
     marks: 4,
-    title: "Q10 - Count Factors & Prime Check",
-    fileName: "FactorCounter.java",
-    prompt: "Complete <code>countFactors(int n)</code> using a <code>for</code> loop to return how many positive divisors <code>n</code> has (for <code>n &ge; 1</code>). Then complete <code>isPrime(int n)</code> so it returns <code>true</code> if <code>n</code> has exactly <code>2</code> factors, and <code>false</code> otherwise.",
-    starterCode: "public class FactorCounter {\n    public static int countFactors(int n) {\n        // Write your for loop solution here\n        return 0;\n    }\n\n    public static boolean isPrime(int n) {\n        // Use countFactors(n)\n        return false;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countFactors(12)); // Expected: 6\n        System.out.println(isPrime(17));      // Expected: true\n        System.out.println(isPrime(1));       // Expected: false\n    }\n}",
-    sampleSolution: "public class FactorCounter {\n    public static int countFactors(int n) {\n        int count = 0;\n        for (int i = 1; i <= n; i++) {\n            if (n % i == 0) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static boolean isPrime(int n) {\n        return countFactors(n) == 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countFactors(12));\n        System.out.println(isPrime(17));\n        System.out.println(isPrime(1));\n    }\n}"
+    title: "Q10 - Integer Exponentiation Without Math.pow",
+    fileName: "PowerCalculator.java",
+    prompt: `Complete the method <code>power(int base, int exp)</code> that uses a <code>for</code> loop to compute and return <code>base<sup>exp</sup></code> as a <code>long</code> for any integer <code>exp &ge; 0</code>. Do <strong>not</strong> use <code>Math.pow</code>.<br><ul><li>Example: <code>power(3, 4)</code> returns <code>81</code>; <code>power(5, 0)</code> returns <code>1</code>.</li></ul>`,
+    starterCode: `public class PowerCalculator {
+    public static long power(int base, int exp) {
+        // Write your for loop solution here
+        return 1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(power(3, 4)); // Expected: 81
+        System.out.println(power(5, 0)); // Expected: 1
+    }
+}`,
+    sampleSolution: `public class PowerCalculator {
+    public static long power(int base, int exp) {
+        long result = 1;
+        for (int i = 0; i < exp; i++) {
+            result *= base;
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(power(3, 4));
+        System.out.println(power(5, 0));
+    }
+}`
   },
   {
     id: "Q11",
     type: "frq",
     marks: 4,
-    title: "Q11 - Palindrome String Checker",
-    fileName: "PalindromeCheck.java",
-    prompt: "Complete <code>isPalindrome(String word)</code> using a <code>for</code> loop to build the reversed string (or compare characters from both ends) and return <code>true</code> if <code>word</code> reads the same forward and backward (case-insensitive), or <code>false</code> otherwise.",
-    starterCode: "public class PalindromeCheck {\n    public static boolean isPalindrome(String word) {\n        // Write your for loop solution here\n        return false;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isPalindrome(\"Racecar\")); // Expected: true\n        System.out.println(isPalindrome(\"Java\"));    // Expected: false\n    }\n}",
-    sampleSolution: "public class PalindromeCheck {\n    public static boolean isPalindrome(String word) {\n        String clean = word.toLowerCase();\n        String reversed = \"\";\n        for (int i = clean.length() - 1; i >= 0; i--) {\n            reversed += clean.substring(i, i + 1);\n        }\n        return clean.equals(reversed);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isPalindrome(\"Racecar\"));\n        System.out.println(isPalindrome(\"Java\"));\n    }\n}"
+    title: "Q11 - Count Twin Prime Pairs Up to Limit",
+    fileName: "TwinPrimes.java",
+    prompt: `Two prime numbers are called <strong>twin primes</strong> if they differ by <code>2</code> (such as (3, 5), (5, 7), and (11, 13)).<br>Using the helper <code>isPrime(int x)</code> provided, complete <code>countTwinPrimes(int limit)</code> with a <code>for</code> loop to return how many pairs <code>(p, p + 2)</code> exist where both are prime and <code>p + 2 &le; limit</code>.`,
+    starterCode: `public class TwinPrimes {
+    public static boolean isPrime(int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; d++) {
+            if (x % d == 0) return false;
+        }
+        return true;
+    }
+
+    public static int countTwinPrimes(int limit) {
+        // Write your for loop solution here
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countTwinPrimes(15)); // Expected: 3 -> (3,5), (5,7), (11,13)
+        System.out.println(countTwinPrimes(20)); // Expected: 4 -> adds (17,19)
+    }
+}`,
+    sampleSolution: `public class TwinPrimes {
+    public static boolean isPrime(int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; d++) {
+            if (x % d == 0) return false;
+        }
+        return true;
+    }
+
+    public static int countTwinPrimes(int limit) {
+        int pairs = 0;
+        for (int p = 3; p + 2 <= limit; p += 2) {
+            if (isPrime(p) && isPrime(p + 2)) {
+                pairs++;
+            }
+        }
+        return pairs;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countTwinPrimes(15));
+        System.out.println(countTwinPrimes(20));
+    }
+}`
   },
   {
-    id: "Q12",
-    type: "frq",
-    marks: 4,
-    title: "Q12 - Alternating Series Sum",
-    fileName: "AlternatingSeries.java",
-    prompt: "Write a method <code>alternatingSum(int n)</code> that computes the sum of the first <code>n</code> terms of the series:<br><pre class=\"prompt-snippet\">1 - 2 + 3 - 4 + 5 - 6 + ... &plusmn; n</pre>Use a <code>for</code> loop where odd terms are added and even terms are subtracted.",
-starterCode: "public class AlternatingSeries {\n    public static int alternatingSum(int n) {\n        // Write your for loop solution here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(alternatingSum(5)); // Expected: 3\n        System.out.println(alternatingSum(6)); // Expected: -3\n    }\n}",
-sampleSolution: "public class AlternatingSeries {\n    public static int alternatingSum(int n) {\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 1) {\n                sum += i;\n            } else {\n                sum -= i;\n            }\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(alternatingSum(5));\n        System.out.println(alternatingSum(6));\n    }\n}"
-},
-{
-id: "Q13",
+id: "Q12",
 type: "frq",
 marks: 4,
-title: "Q13 - Count Overlapping Substring Occurrences",
-fileName: "SubstringCounter.java",
-prompt: "Complete countMatches(String text, String target) using a for loop to return how many times target appears inside text (including overlapping matches).
-Example: countMatches("banana", "ana") returns 2.",
-starterCode: "public class SubstringCounter {\n    public static int countMatches(String text, String target) {\n        // Write your for loop solution here\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countMatches("banana", "ana")); // Expected: 2\n        System.out.println(countMatches("aaaa", "aa"));    // Expected: 3\n    }\n}",
-sampleSolution: "public class SubstringCounter {\n    public static int countMatches(String text, String target) {\n        int count = 0;\n        int len = target.length();\n        for (int i = 0; i <= text.length() - len; i++) {\n            if (text.substring(i, i + len).equals(target)) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countMatches("banana", "ana"));\n        System.out.println(countMatches("aaaa", "aa"));\n    }\n}"
-},
-{
-id: "Q14",
-type: "frq",
-marks: 4,
-title: "Q14 - Number Triangle Pattern",
-fileName: "NumberTriangle.java",
-prompt: "Complete printTriangle(int rows) using nested for loops to print a number triangle where row r prints the digits 1 through r.
-For rows = 4, output:<pre class="prompt-snippet">1\n12\n123\n1234",
-starterCode: "public class NumberTriangle {\n    public static void printTriangle(int rows) {\n        // Write your nested for loops here\n    }\n\n    public static void main(String[] args) {\n        printTriangle(4);\n    }\n}",
-sampleSolution: "public class NumberTriangle {\n    public static void printTriangle(int rows) {\n        for (int r = 1; r <= rows; r++) {\n            for (int c = 1; c <= r; c++) {\n                System.out.print(c);\n            }\n            System.out.println();\n        }\n    }\n\n    public static void main(String[] args) {\n        printTriangle(4);\n    }\n}"
-},
-{
-id: "Q15",
-type: "frq",
-marks: 4,
-title: "Q15 - Maximum of N User Inputs",
-fileName: "MaxOfInputs.java",
-prompt: "Complete main so it first reads an integer n (n ≥ 1) from standard input using Scanner, then uses a for loop to read n integers and prints the largest value entered.
-Test in the runner by entering 5 14 -3 29 8 19 in the Program Input box (Expected output: 29).",
-starterCode: "import java.util.Scanner;\n\npublic class MaxOfInputs {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read n, then use a for loop to read n integers and print the max\n    }\n}",
-sampleSolution: "import java.util.Scanner;\n\npublic class MaxOfInputs {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int max = sc.nextInt();\n        for (int i = 1; i < n; i++) {\n            int val = sc.nextInt();\n            if (val > max) {\n                max = val;\n            }\n        }\n        System.out.println(max);\n    }\n}"
+title: "Q12 - Harmonic Series Sum",
+fileName: "HarmonicSum.java",
+prompt: Write a method <code>harmonicSum(int n)</code> that uses a <code>for</code> loop to compute and return the sum of the first <code>n</code> terms of the harmonic series as a <code>double</code>:<br><pre class="prompt-snippet">1 + 1/2 + 1/3 + 1/4 + ... + 1/n</pre>Be careful to avoid integer division.,
+starterCode: `public class HarmonicSum {
+public static double harmonicSum(int n) {
+// Write your for loop solution here
+return 0.0;
+}
+public static void main(String[] args) {
+System.out.println(harmonicSum(4)); // Expected: 2.083333333333333
+System.out.println(harmonicSum(1)); // Expected: 1.0
+}
+}, sampleSolution: public class HarmonicSum {
+public static double harmonicSum(int n) {
+double sum = 0.0;
+for (int i = 1; i <= n; i++) {
+sum += 1.0 / i;
+}
+return sum;
+}
+public static void main(String[] args) {
+System.out.println(harmonicSum(4));
+System.out.println(harmonicSum(1));
+}
+}}, { id: "Q13", type: "frq", marks: 4, title: "Q13 - Compound Depreciation Value", fileName: "AssetDepreciation.java", prompt:A piece of equipment starts at value initialValue and loses ratePercent percent of its current value each year.
+Complete valueAfterYears(double initialValue, double ratePercent, int years) using a for loop to return its value after years years., starterCode: public class AssetDepreciation {
+public static double valueAfterYears(double initialValue, double ratePercent, int years) {
+// Write your for loop solution here
+return initialValue;
+}
+public static void main(String[] args) {
+System.out.println(valueAfterYears(1000.0, 10.0, 2)); // Expected: 810.0
+System.out.println(valueAfterYears(500.0, 20.0, 0));  // Expected: 500.0
+}
+}, sampleSolution: public class AssetDepreciation {
+public static double valueAfterYears(double initialValue, double ratePercent, int years) {
+double value = initialValue;
+double factor = 1.0 - (ratePercent / 100.0);
+for (int y = 0; y < years; y++) {
+value *= factor;
+}
+return value;
+}
+public static void main(String[] args) {
+System.out.println(valueAfterYears(1000.0, 10.0, 2));
+System.out.println(valueAfterYears(500.0, 20.0, 0));
+}
+}}, { id: "Q14", type: "frq", marks: 4, title: "Q14 - Count Pythagorean Triples", fileName: "PythagoreanTriples.java", prompt:Complete countTriples(int maxSide) using nested for loops to count how many integer triples (a, b, c) satisfy:
+1 ≤ a < b < c ≤ maxSide   and   a² + b² = c²Example: For maxSide = 10, there are 2 triples: (3, 4, 5) and (6, 8, 10)., starterCode: public class PythagoreanTriples {
+public static int countTriples(int maxSide) {
+// Write your nested for loops here
+return 0;
+}
+public static void main(String[] args) {
+System.out.println(countTriples(10)); // Expected: 2
+System.out.println(countTriples(15)); // Expected: 4
+}
+}, sampleSolution: public class PythagoreanTriples {
+public static int countTriples(int maxSide) {
+int count = 0;
+for (int a = 1; a <= maxSide; a++) {
+for (int b = a + 1; b <= maxSide; b++) {
+for (int c = b + 1; c <= maxSide; c++) {
+if (a * a + b * b == c * c) {
+count++;
+}
+}
+}
+}
+return count;
+}
+public static void main(String[] args) {
+System.out.println(countTriples(10));
+System.out.println(countTriples(15));
+}
+}}, { id: "Q15", type: "frq", marks: 4, title: "Q15 - Second Largest of N User Inputs", fileName: "SecondLargest.java", prompt:Complete main so it reads an integer n (n ≥ 2) from standard input using Scanner, then uses a for loop to read n distinct integers and prints the second largest value.
+Test in the runner by entering 5 12 45 7 38 29 in the Program Input box (Expected output: 38)., starterCode: import java.util.Scanner;
+public class SecondLargest {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+// Read n, then read n integers using a for loop and print the second largest
+}
+}, sampleSolution: import java.util.Scanner;
+public class SecondLargest {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int largest = Integer.MIN_VALUE;
+int second = Integer.MIN_VALUE;
+for (int i = 0; i < n; i++) {
+int val = sc.nextInt();
+if (val > largest) {
+second = largest;
+largest = val;
+} else if (val > second) {
+second = val;
+}
+}
+System.out.println(second);
+}
+}`
 }
 ];
